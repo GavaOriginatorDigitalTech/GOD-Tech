@@ -1128,3 +1128,60 @@ h1,h2,h3,h4,.brand-name,.nav a,.btn{font-family:var(--display)!important}
   #services .service-card{animation:none!important;transition:none!important}
   #services .service-icon,#services .service-graphic>*,#services .card-link span,#services .services-note a{transition:none!important}
 }
+
+
+/* Founder profile — keep the portrait in its own responsive grid column */
+.founder-profile-content{
+  display:grid!important;
+  grid-template-columns:minmax(190px,260px) minmax(0,1fr)!important;
+  align-items:start!important;
+  gap:clamp(28px,4vw,56px)!important;
+}
+.founder-photo-frame{
+  position:relative!important;
+  display:block!important;
+  width:100%!important;
+  height:auto!important;
+  aspect-ratio:4/5!important;
+  min-width:0!important;
+  margin:0!important;
+  overflow:hidden!important;
+  border-radius:4px!important;
+  align-self:start!important;
+  isolation:isolate!important;
+}
+.founder-photo-frame .founder-slideshow-image{
+  position:relative!important;
+  inset:auto!important;
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  min-width:0!important;
+  min-height:0!important;
+  object-fit:cover!important;
+  object-position:center 35%!important;
+}
+.founder-profile-copy{
+  position:relative!important;
+  min-width:0!important;
+  width:100%!important;
+  align-self:start!important;
+  overflow-wrap:anywhere!important;
+}
+.founder-profile-copy h3{margin-top:8px!important}
+@media(max-width:760px){
+  .founder-profile-content{
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:22px!important;
+  }
+  .founder-photo-frame{
+    width:min(100%,340px)!important;
+    max-width:340px!important;
+    aspect-ratio:4/5!important;
+    margin:0 auto!important;
+  }
+  .founder-profile-copy{width:100%!important}
+}
+@media(min-width:761px) and (max-width:1050px){
+  .founder-profile-content{grid-template-columns:minmax(160px,210px) minmax(0,1fr)!important;gap:26px!important}
+}
