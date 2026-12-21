@@ -805,3 +805,94 @@ main{min-height:60vh}
   color: #40534a !important;
   opacity: 1 !important;
 }
+
+
+
+/* December 2026 premium art direction: editorial spacing, authentic imagery, and one restrained motion moment. */
+:root{
+  --display:"Space Grotesk",sans-serif;
+  --font:"DM Sans",sans-serif;
+  --gava-forest:#173c32;
+  --gava-ink:#182b24;
+  --gava-paper:#f7f8f3;
+  --gava-lime:#c8d94a;
+}
+body{font-family:var(--font)!important}
+h1,h2,h3,h4,.brand-name,.nav a,.btn{font-family:var(--display)!important}
+.hero{
+  min-height:clamp(650px,78vh,850px)!important;
+  background-image:linear-gradient(100deg,rgba(10,35,28,.56) 0%,rgba(13,43,34,.34) 58%,rgba(13,43,34,.22) 100%),url("Front%20wallpaper.webp")!important;
+  background-position:center 48%!important;
+  background-size:cover!important;
+  padding-top:clamp(68px,8vw,112px)!important;
+  padding-bottom:30px!important;
+}
+.hero-grid{max-width:1320px!important;margin-inline:auto!important;gap:clamp(28px,5vw,76px)!important}
+.hero-content{max-width:760px!important}
+.hero h1{font-size:clamp(52px,7vw,94px)!important;line-height:.99!important;letter-spacing:-.065em!important;text-wrap:balance;animation:gavaHeadlineIn .85s cubic-bezier(.2,.7,.2,1) both}
+.hero-lead{max-width:590px!important;font-size:clamp(16px,1.35vw,19px)!important}
+.hero-business-panel{background:rgba(250,251,246,.94)!important;backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.68)!important;box-shadow:0 28px 80px rgba(5,22,16,.22)!important;border-radius:3px!important}
+.hero-business-panel h2{font-family:var(--display)!important}
+.hero-bottomline{max-width:1320px;margin:42px auto 0!important}
+@keyframes gavaHeadlineIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+.section-wrap{max-width:1280px!important;padding-inline:clamp(22px,5vw,72px)!important}
+.intro,.services,.work,.credentials,.approach,.handover,.proposal,.project-enquiry{padding-top:clamp(76px,9vw,132px)!important;padding-bottom:clamp(76px,9vw,132px)!important}
+.section-kicker{margin-bottom:clamp(30px,4vw,58px)!important}
+.intro-layout,.section-title-row,.credentials-heading,.approach-head,.handover-heading{gap:clamp(30px,7vw,110px)!important}
+.intro h2,.services h2,.work h2,.credentials h2,.approach h2,.handover h2,.proposal h2,.project-enquiry h2{
+ font-size:clamp(40px,5.4vw,70px)!important;line-height:1.02!important;letter-spacing:-.065em!important;text-wrap:balance
+}
+.intro-text{max-width:590px!important}
+.intro-text p,.section-title-row>p,.credentials-heading>p,.approach-head>p,.handover-heading>p{font-size:clamp(15px,1.25vw,17px)!important;line-height:1.85!important}
+.founder-profile{margin-top:clamp(56px,7vw,92px)!important;padding:clamp(22px,4vw,46px)!important;border-radius:3px!important}
+.founder-profile-content{gap:clamp(24px,4vw,54px)!important}
+.founder-photo-frame{width:clamp(92px,12vw,142px)!important;height:clamp(92px,12vw,142px)!important}
+.value-strip{margin-top:clamp(50px,7vw,88px)!important;padding-top:28px!important;padding-bottom:28px!important}
+.service-cards{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:22px!important}
+.service-card{padding:clamp(22px,3vw,34px)!important;border-radius:3px!important;min-height:100%}
+.service-graphic{display:flex!important;min-height:190px!important;height:clamp(190px,20vw,260px)!important;margin:18px 0 26px!important;overflow:hidden!important;border-radius:2px!important}
+.service-graphic .browser-ui,.service-graphic .crm-widget{transform:scale(1.04);transform-origin:center}
+.service-card h3{font-size:clamp(25px,2.6vw,34px)!important;margin-bottom:16px!important}
+.work-grid-real{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:clamp(20px,3vw,34px)!important}
+.work-grid-real .work-featured{grid-column:1/-1;display:grid!important;grid-template-columns:minmax(0,1.35fr) minmax(280px,.65fr)!important;align-items:stretch}
+.work-grid-real .work-featured .project-image-link{min-height:100%}
+.work-grid-real .work-featured .project-image-frame{height:100%;min-height:340px;aspect-ratio:auto!important}
+.work-grid-real .work-featured .work-info{display:flex;align-items:center;padding:clamp(25px,4vw,54px)!important}
+.work-grid-real .project-image-frame{aspect-ratio:16/10!important;overflow:hidden!important;background:#e5eae2}
+.work-grid-real .project-real-image{width:100%!important;height:100%!important;object-fit:cover!important;transition:transform .7s cubic-bezier(.2,.7,.2,1)!important}
+.work-grid-real .work-card{border-radius:3px!important;overflow:hidden!important}
+.work-grid-real .work-card:hover .project-real-image{transform:scale(1.035)}
+.work-grid-real .work-info{padding:clamp(20px,2.5vw,30px)!important}
+.work-grid-real .work-info h3{font-size:clamp(20px,2vw,27px)!important}
+.credential-grid{gap:14px!important}
+.credential-card{padding:clamp(18px,2.5vw,28px)!important;border-radius:3px!important}
+.steps-grid{gap:14px!important}
+.steps-grid article{padding:clamp(20px,2.5vw,30px)!important;border-radius:3px!important}
+.handover-grid article,.proposal-steps article{padding:clamp(20px,2.5vw,30px)!important}
+.project-enquiry{padding-bottom:clamp(80px,9vw,130px)!important}
+.contact-section{padding:clamp(70px,9vw,120px) clamp(22px,5vw,72px)!important}
+.contact-inner{max-width:1280px!important;margin:auto!important}
+@media(max-width:900px){
+ .hero{min-height:auto!important;padding-top:76px!important}
+ .hero-grid{grid-template-columns:1fr!important}
+ .hero-visual{max-width:620px!important}
+ .work-grid-real .work-featured{grid-template-columns:1fr!important}
+ .work-grid-real .work-featured .project-image-frame{min-height:0;aspect-ratio:16/9!important}
+}
+@media(max-width:700px){
+ .hero{background-image:linear-gradient(180deg,rgba(10,35,28,.58),rgba(13,43,34,.42)),url("Front%20wallpaper.webp")!important;background-position:58% center!important;min-height:0!important;padding-top:58px!important}
+ .hero h1{font-size:clamp(44px,12vw,64px)!important}
+ .hero-business-panel{margin-top:10px!important}
+ .intro,.services,.work,.credentials,.approach,.handover,.proposal,.project-enquiry{padding-top:68px!important;padding-bottom:68px!important}
+ .service-cards,.work-grid-real{grid-template-columns:1fr!important}
+ .service-graphic{height:205px!important;min-height:205px!important}
+ .work-grid-real .work-featured{display:block!important}
+ .work-grid-real .work-featured .project-image-frame{aspect-ratio:16/10!important}
+ .founder-profile-content{display:grid!important;grid-template-columns:auto 1fr!important}
+ .founder-photo-frame{grid-row:1}
+ .hero-bottomline{margin-top:28px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero h1{animation:none!important}
+ .work-grid-real .project-real-image{transition:none!important}
+}
