@@ -21,6 +21,7 @@ for (const [slug, url] of projects) {
   try {
     const response = await page.goto(url, { waitUntil: "domcontentloaded", timeout: 45000 });
     await page.waitForTimeout(4500);
+    await page.evaluate(() => document.fonts.ready);
     await page.screenshot({
       path: `assets/portfolio/${slug}.png`,
       fullPage: false,
