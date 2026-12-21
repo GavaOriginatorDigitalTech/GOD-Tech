@@ -786,3 +786,22 @@ main{min-height:60vh}
     scroll-behavior: auto !important;
   }
 }
+
+
+/* Targeted contrast fix: “Clear steps. Good outcomes.” */
+.approach .approach-head h2 {
+  color: #173c32 !important;
+  opacity: 1 !important;
+  -webkit-text-fill-color: #173c32 !important;
+  text-shadow: none !important;
+}
+.approach .approach-head h2 .text-purple {
+  color: #526b22 !important;
+  -webkit-text-fill-color: #526b22 !important;
+  background: none !important;
+  opacity: 1 !important;
+}
+.approach .approach-head > p {
+  color: #40534a !important;
+  opacity: 1 !important;
+}
