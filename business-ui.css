@@ -562,3 +562,11 @@ main{min-height:60vh}
 .contact-section .contact-side > p {
   color: #e2e8f0 !important;
 }
+
+
+/* Improve emphasis and readability of the People First promise */
+.project-enquiry .enquiry-promise p strong {
+  color: #203a2b !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.01em;
+}
