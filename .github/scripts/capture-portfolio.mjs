@@ -20,6 +20,10 @@ for (const [slug, url] of projects) {
   });
   try {
     const response = await page.goto(url, { waitUntil: "domcontentloaded", timeout: 45000 });
+    const status = response?.status() ?? 0;
+    if (!response || status >= 400) {
+      throw new Error(`Project returned HTTP ${status || "no response"}; refusing to save an error page as a portfolio screenshot.`);
+    }
     await page.waitForTimeout(4500);
     await page.evaluate(() => document.fonts.ready);
     await page.screenshot({
@@ -27,10 +31,9 @@ for (const [slug, url] of projects) {
       fullPage: false,
       animations: "disabled"
     });
-    results.push({ slug, url, status: response?.status() ?? "no response", title: await page.title() });
+    results.push({ slug, url, status, title: await page.title() });
   } catch (error) {
     console.error(`Screenshot failed for ${slug}: ${error.message}`);
-    await page.screenshot({ path: `assets/portfolio/${slug}.png` }).catch(() => {});
     results.push({ slug, url, error: error.message });
   } finally {
     await page.close();
@@ -38,3 +41,7 @@ for (const [slug, url] of projects) {
 }
 await browser.close();
 console.log(JSON.stringify(results, null, 2));
+if (results.some(result => result.error)) {
+  console.error("One or more real project screenshots could not be captured. No placeholder images were created.");
+  process.exitCode = 1;
+}
