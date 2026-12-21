@@ -343,3 +343,44 @@ main{min-height:60vh}
  .ticker-track{animation:none!important}
  .service-card,.btn,.nav a{transition:none!important}
 }
+
+/* CREATIVE PORTFOLIO — real project captures, not illustrated mockups */
+.work.work-creative{background:#14291f!important;color:#f6f5ef!important}
+.work.work-creative .section-kicker,
+.work.work-creative .section-title-row h2,
+.work.work-creative .section-title-row p{color:#f6f5ef!important}
+.work.work-creative .section-kicker .kicker-line{background:#718b76!important}
+.work.work-creative .text-purple{color:#c5e28a!important}
+.work.work-creative .section-title-row{margin-bottom:44px!important}
+.work-grid-real{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:42px 24px!important;align-items:start}
+.work-grid-real .work-card{min-width:0;background:transparent!important;border:0!important;border-radius:0!important;overflow:visible!important}
+.work-grid-real .work-featured{grid-column:1/-1}
+.project-image-link{display:block;position:relative;text-decoration:none!important}
+.project-image-frame{position:relative;overflow:hidden;aspect-ratio:16/9;background:#e5e9df;border:1px solid rgba(255,255,255,.16);border-radius:7px}
+.work-featured .project-image-frame{aspect-ratio:2.05/1}
+.project-real-image{display:block;width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .65s cubic-bezier(.2,.7,.2,1);background:#e5e9df}
+.project-image-link:hover .project-real-image{transform:scale(1.025)}
+.project-image-label{position:absolute;right:13px;bottom:13px;display:inline-flex;align-items:center;gap:13px;padding:9px 12px;background:rgba(19,42,31,.91);color:#f7f7ef;border:1px solid rgba(255,255,255,.18);border-radius:4px;font-size:9px;font-weight:800;letter-spacing:.1em}
+.project-image-label span{color:#c5e28a;font-size:15px}
+.work-grid-real .work-info{padding:17px 0 0!important;display:block!important}
+.work-grid-real .work-copy{max-width:720px}
+.project-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:13px}
+.project-number{color:#c5e28a;font-size:11px;font-weight:800;letter-spacing:.08em}
+.work-grid-real .project-type{margin:0;color:#c6d3c7!important;font-size:9px!important;letter-spacing:.12em!important;font-weight:800}
+.project-status{padding:4px 7px;border:1px solid rgba(255,255,255,.25);border-radius:3px;color:#d8e4d8;font-size:8px;font-weight:800;letter-spacing:.09em}
+.work-grid-real .work-info h3{margin:0 0 8px!important;font-size:clamp(22px,2.5vw,30px)!important;line-height:1.15!important;letter-spacing:-.04em!important}
+.work-grid-real .project-title-link{color:#fff!important;text-decoration:none!important}
+.work-grid-real .project-title-link span{color:#c5e28a;font-size:.8em}
+.work-grid-real .work-info p{max-width:620px;color:#c6d1c7!important;font-size:13px!important;line-height:1.75!important;margin:0!important}
+.work-grid-real .work-card:hover .project-title-link{color:#d9edb5!important}
+.work.work-creative .portfolio-note{max-width:780px;margin-top:42px;padding:16px 18px;border-left:2px solid #c5e28a;background:rgba(255,255,255,.055);color:#d0d9d0!important;font-size:12px!important;line-height:1.7}
+@media(max-width:760px){
+ .work-grid-real{grid-template-columns:1fr!important;gap:31px!important}
+ .work-grid-real .work-featured{grid-column:auto}
+ .work-featured .project-image-frame{aspect-ratio:16/10}
+ .project-image-frame{aspect-ratio:16/10}
+ .work-grid-real .work-info{padding-top:13px!important}
+ .work-grid-real .work-info h3{font-size:23px!important}
+ .project-image-label{right:9px;bottom:9px;font-size:8px;padding:7px 9px}
+}
+@media(prefers-reduced-motion:reduce){.project-real-image{transition:none!important}}
