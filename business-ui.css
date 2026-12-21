@@ -1583,3 +1583,9 @@ h1,h2,h3,h4,.brand-name,.nav a,.btn{font-family:var(--display)!important}
   .approach-guide .approach-detail{animation:none!important}
   .approach-open-icon{transition:none!important}
 }
+
+
+/* Dedicated Our Approach guide page links */
+.approach-link-frames>a.approach-link-frame{cursor:pointer}
+.approach-link-frames>a.approach-link-frame:hover{transform:translateY(-4px);border-color:#849b63;box-shadow:0 14px 32px rgba(25,45,34,.09)}
+.approach-link-frames>a.approach-link-frame:focus-visible{outline:3px solid #849b63;outline-offset:3px}
