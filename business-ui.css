@@ -154,3 +154,10 @@ p{line-height:1.75}
  html{scroll-behavior:auto}
  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
+
+/* Consistent document-page headers */
+.privacy-hero,.terms-hero{background:linear-gradient(115deg,var(--forest-deep),var(--forest))!important;color:#fff!important;border-bottom:1px solid #31594a!important}
+.privacy-hero h1,.terms-hero h1,.privacy-hero h2,.terms-hero h2{color:#fff!important}
+.privacy-hero p,.terms-hero p,.privacy-hero .eyebrow,.terms-hero .eyebrow{color:#dbe7dc!important}
+.privacy-content,.terms-content,.privacy-body,.terms-body{background:var(--paper)!important;color:var(--ink)!important}
+.privacy-content h2,.terms-content h2,.privacy-body h2,.terms-body h2{color:var(--forest)!important}
