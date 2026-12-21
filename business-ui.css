@@ -1086,3 +1086,45 @@ h1,h2,h3,h4,.brand-name,.nav a,.btn{font-family:var(--display)!important}
   #services .service-card{padding:21px!important}
   #services .service-graphic{height:140px!important;min-height:140px!important}
 }
+
+
+/* Services motion — restrained entrance, stagger and interactive feedback */
+@keyframes gavaServiceEnter{
+  from{opacity:0;transform:translate3d(0,24px,0)}
+  to{opacity:1;transform:translate3d(0,0,0)}
+}
+@keyframes gavaServiceGraphicFloat{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-5px)}
+}
+@keyframes gavaServiceIconNudge{
+  0%,100%{transform:rotate(0deg) scale(1)}
+  45%{transform:rotate(-7deg) scale(1.06)}
+}
+#services .service-card{
+  animation:gavaServiceEnter .72s cubic-bezier(.2,.72,.2,1) both!important;
+  animation-delay:calc(var(--service-order,0)*110ms)!important;
+  transition:transform .32s cubic-bezier(.2,.7,.2,1),box-shadow .32s ease,border-color .32s ease!important;
+}
+#services .service-card:nth-child(1){--service-order:0}
+#services .service-card:nth-child(2){--service-order:1}
+#services .service-card:nth-child(3){--service-order:2}
+#services .service-card:nth-child(4){--service-order:3}
+#services .service-card:nth-child(5){--service-order:4}
+#services .service-card:nth-child(6){--service-order:5}
+#services .service-card:hover{transform:translateY(-7px)!important}
+#services .service-icon{transition:transform .35s ease,background-color .35s ease!important}
+#services .service-card:hover .service-icon{transform:rotate(-8deg) scale(1.08)!important}
+#services .service-graphic>*{transition:transform .45s cubic-bezier(.2,.7,.2,1)!important}
+#services .service-card:hover .service-graphic>*{transform:translateY(-4px)!important}
+#services .service-card:hover .browser-shape,
+#services .service-card:hover .creative-poster,
+#services .service-card:hover .cv-sheet{transform:translateY(-5px) rotate(-1deg)!important}
+#services .card-link span{display:inline-block!important;transition:transform .25s ease!important}
+#services .card-link:hover span{transform:translate(4px,-3px)!important}
+#services .services-note a{transition:transform .25s ease,background-color .25s ease!important}
+#services .services-note a:hover{transform:translateY(-3px)!important;background:#294f40!important}
+@media(prefers-reduced-motion:reduce){
+  #services .service-card{animation:none!important;transition:none!important}
+  #services .service-icon,#services .service-graphic>*,#services .card-link span,#services .services-note a{transition:none!important}
+}
