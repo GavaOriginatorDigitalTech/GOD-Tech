@@ -541,3 +541,24 @@ main{min-height:60vh}
  .work-grid-real .work-card,.project-real-image{transition:none!important}
  .work-grid-real .work-card:hover{transform:none}
 }
+
+
+/* Accessibility fix: make the two closing/enquiry headings clearly readable */
+.project-enquiry .enquiry-intro h2 {
+  color: #f8fafc !important;
+}
+.project-enquiry .enquiry-intro h2 .text-purple {
+  color: #c5e28a !important;
+}
+.project-enquiry .enquiry-intro > p:not(.mini-label) {
+  color: #e2e8f0 !important;
+}
+.contact-section .contact-layout h2 {
+  color: #f8fafc !important;
+}
+.contact-section .contact-layout h2 span {
+  color: #c5e28a !important;
+}
+.contact-section .contact-side > p {
+  color: #e2e8f0 !important;
+}
