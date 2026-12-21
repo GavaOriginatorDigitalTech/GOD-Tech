@@ -1423,3 +1423,108 @@ h1,h2,h3,h4,.brand-name,.nav a,.btn{font-family:var(--display)!important}
   .work-grid-real .work-card,.work-grid-real .work-info h3 a span{transition:none!important}
   .work-grid-real .work-card:hover{transform:none!important}
 }
+
+
+/* Unified approach hub: one section with three clear, linked guide frames. */
+.approach-suite{
+  background:#f6f7f2!important;
+  color:var(--ink)!important;
+  padding-top:clamp(76px,8vw,112px)!important;
+  padding-bottom:clamp(76px,8vw,112px)!important;
+}
+.approach-suite-heading{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(260px,.72fr);
+  align-items:end;
+  gap:clamp(28px,6vw,88px);
+  margin-bottom:clamp(28px,4vw,48px);
+}
+.approach-suite-heading h2{
+  margin:10px 0 0;
+  color:var(--forest)!important;
+  font-size:clamp(38px,5vw,66px)!important;
+  line-height:1.07!important;
+  letter-spacing:-.045em!important;
+}
+.approach-suite-heading>p{
+  max-width:520px;
+  margin:0;
+  color:#53635a!important;
+  font-size:clamp(15px,1.2vw,17px);
+  line-height:1.85;
+}
+.approach-link-frames{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:14px;
+  margin-bottom:clamp(42px,6vw,76px);
+}
+.approach-link-frame{
+  min-height:218px;
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+  padding:clamp(20px,2.5vw,30px);
+  color:var(--forest)!important;
+  text-decoration:none!important;
+  background:#fff;
+  border:1px solid #dce3d9;
+  border-radius:5px;
+  box-shadow:0 8px 24px rgba(25,45,34,.045);
+  transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
+}
+.approach-link-frame:hover,.approach-link-frame:focus-visible{
+  transform:translateY(-4px);
+  border-color:#849b63;
+  box-shadow:0 14px 32px rgba(25,45,34,.09);
+  outline:none;
+}
+.approach-frame-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  color:#71804b;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.12em;
+}
+.approach-frame-top>span:last-child{font-size:19px;color:#75894c}
+.approach-link-frame>strong{
+  color:var(--forest);
+  font-size:clamp(20px,2vw,25px);
+  letter-spacing:-.025em;
+}
+.approach-link-frame>span:nth-of-type(2){
+  color:#5d6b63;
+  font-size:13px;
+  line-height:1.7;
+}
+.approach-frame-link{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin-top:auto;
+  padding-top:12px;
+  color:#647b35;
+  border-top:1px solid #e5eae2;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.09em;
+}
+.approach-detail{
+  scroll-margin-top:100px;
+  padding:clamp(42px,5vw,68px) 0;
+  border-top:1px solid #dce3d9;
+  background:transparent!important;
+}
+.approach-detail .section-kicker{margin-bottom:26px}
+.approach-detail .handover-grid article,
+.approach-detail .proposal-steps article{background:transparent}
+.approach-detail .proposal-photo{margin-top:28px}
+.approach-suite .proposal-note{margin-top:24px}
+@media(max-width:760px){
+  .approach-suite-heading{grid-template-columns:1fr;gap:16px}
+  .approach-link-frames{grid-template-columns:1fr;gap:10px}
+  .approach-link-frame{min-height:0;padding:22px}
+  .approach-detail{padding:42px 0}
+}
