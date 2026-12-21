@@ -1194,3 +1194,45 @@ h1,h2,h3,h4,.brand-name,.nav a,.btn{font-family:var(--display)!important}
 #services .service-card .service-price{border-radius:4px!important}
 #services .services-note{border-radius:4px!important}
 #services .services-note a{border-radius:4px!important}
+
+
+/* Portfolio readability — make project labels and descriptions comfortable to scan */
+.work-grid-real .project-type{
+  color:#43584a!important;
+  font-size:10px!important;
+  letter-spacing:.085em!important;
+}
+.work-grid-real .project-status{
+  padding:5px 8px!important;
+  color:#344b3d!important;
+  background:#f1f5ef!important;
+  border-color:#cbd8c8!important;
+  font-size:9px!important;
+  letter-spacing:.045em!important;
+  line-height:1.35!important;
+}
+.work-grid-real .work-info p{
+  color:#46584d!important;
+  font-size:14px!important;
+  line-height:1.7!important;
+}
+.work-grid-real .work-info h3{
+  line-height:1.2!important;
+}
+.work-grid-real .project-number{
+  font-size:10px!important;
+}
+.work-grid-real .project-image-label{
+  font-size:9px!important;
+  padding:8px 11px!important;
+}
+.work.work-corporate .portfolio-note{
+  color:#43564a!important;
+  font-size:12px!important;
+  line-height:1.7!important;
+}
+@media(max-width:760px){
+  .work-grid-real .project-type{font-size:10px!important}
+  .work-grid-real .project-status{font-size:9px!important}
+  .work-grid-real .work-info p{font-size:14px!important}
+}
