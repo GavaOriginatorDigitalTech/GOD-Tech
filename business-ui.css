@@ -1528,3 +1528,58 @@ h1,h2,h3,h4,.brand-name,.nav a,.btn{font-family:var(--display)!important}
   .approach-link-frame{min-height:0;padding:22px}
   .approach-detail{padding:42px 0}
 }
+
+
+/* Click-to-open approach guides: each frame reveals its complete guide in place. */
+.approach-link-frames{align-items:start!important}
+.approach-guide{min-width:0!important}
+.approach-guide>.approach-link-frame{
+  width:100%!important;
+  min-height:218px!important;
+  cursor:pointer!important;
+  list-style:none!important;
+  text-align:left!important;
+}
+.approach-guide>.approach-link-frame::-webkit-details-marker{display:none!important}
+.approach-guide>.approach-link-frame::marker{content:""!important}
+.approach-guide[open]>.approach-link-frame{
+  border-color:#849b63!important;
+  background:#f8faf5!important;
+  box-shadow:0 12px 30px rgba(25,45,34,.09)!important;
+}
+.approach-open-icon{
+  display:grid!important;
+  place-items:center!important;
+  width:30px!important;
+  height:30px!important;
+  border:1px solid #dce5d8!important;
+  border-radius:50%!important;
+  color:#526b22!important;
+  font-size:20px!important;
+  line-height:1!important;
+  transition:transform .2s ease!important;
+}
+.approach-guide[open] .approach-open-icon{transform:rotate(45deg)!important}
+.approach-guide .approach-detail{
+  grid-column:1/-1!important;
+  margin-top:14px!important;
+  padding:clamp(26px,4vw,52px)!important;
+  border:1px solid #dce3d9!important;
+  border-radius:5px!important;
+  background:#fff!important;
+  box-shadow:0 8px 24px rgba(25,45,34,.045)!important;
+  animation:approachReveal .24s ease both;
+}
+@keyframes approachReveal{
+  from{opacity:0;transform:translateY(8px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.approach-guide .approach-detail .proposal-photo{max-width:100%!important}
+@media(max-width:760px){
+  .approach-guide>.approach-link-frame{min-height:0!important}
+  .approach-guide .approach-detail{margin-top:10px!important;padding:22px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .approach-guide .approach-detail{animation:none!important}
+  .approach-open-icon{transition:none!important}
+}
