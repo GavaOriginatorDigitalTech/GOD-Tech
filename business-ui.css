@@ -1286,3 +1286,140 @@ h1,h2,h3,h4,.brand-name,.nav a,.btn{font-family:var(--display)!important}
   .hero-business-panel{background:rgba(255,255,255,.97)!important}
   .hero-contact-note{color:#40534a!important}
 }
+
+
+/* Portfolio finish — stronger project hierarchy, image framing and consistent card rhythm. */
+.work.work-corporate .section-title-row{margin-bottom:42px!important}
+.work-grid-real{align-items:stretch!important;gap:clamp(18px,2.2vw,28px)!important}
+.work-grid-real .work-card{
+  background:#fff!important;
+  border:1px solid #dce5dc!important;
+  box-shadow:0 10px 32px rgba(23,60,50,.055)!important;
+  transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease!important;
+}
+.work-grid-real .work-card:hover{
+  transform:translateY(-5px)!important;
+  border-color:#b7c7b8!important;
+  box-shadow:0 20px 46px rgba(23,60,50,.12)!important;
+}
+.work-grid-real .project-image-frame{
+  position:relative!important;
+  isolation:isolate!important;
+  aspect-ratio:16/10!important;
+  background:#e9eee7!important;
+}
+.work-grid-real .project-image-frame:after{
+  content:""!important;
+  position:absolute!important;
+  inset:45% 0 0!important;
+  z-index:1!important;
+  pointer-events:none!important;
+  background:linear-gradient(180deg,transparent,rgba(12,32,25,.20))!important;
+}
+.work-grid-real .project-real-image{display:block!important}
+.work-grid-real .project-image-label{
+  z-index:2!important;
+  right:14px!important;
+  bottom:14px!important;
+  left:auto!important;
+  border:1px solid rgba(255,255,255,.7)!important;
+  background:#fff!important;
+  color:#173c32!important;
+  font-size:9px!important;
+  letter-spacing:.11em!important;
+  padding:10px 13px!important;
+  box-shadow:0 5px 18px rgba(10,30,20,.12)!important;
+}
+.work-grid-real .work-info{
+  min-height:220px!important;
+  align-items:flex-start!important;
+  background:#fff!important;
+}
+.work-grid-real .project-meta{
+  display:flex!important;
+  align-items:center!important;
+  flex-wrap:wrap!important;
+  gap:8px!important;
+  margin-bottom:16px!important;
+}
+.work-grid-real .project-number{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:26px!important;
+  height:26px!important;
+  border-radius:50%!important;
+  background:#edf2e9!important;
+  color:#34523a!important;
+  font-size:10px!important;
+  font-weight:700!important;
+}
+.work-grid-real .project-type{
+  color:#526b22!important;
+  font-size:10px!important;
+  font-weight:700!important;
+  letter-spacing:.12em!important;
+}
+.work-grid-real .project-status{
+  margin-left:auto!important;
+  border:1px solid #dce6d9!important;
+  border-radius:2px!important;
+  background:#f3f6ef!important;
+  color:#405b3f!important;
+  padding:6px 8px!important;
+  font-size:9px!important;
+  font-weight:700!important;
+  letter-spacing:.06em!important;
+}
+.work-grid-real .work-info h3{margin:0 0 10px!important}
+.work-grid-real .work-info h3 a{
+  color:#173c32!important;
+  text-decoration:none!important;
+}
+.work-grid-real .work-info h3 a span{
+  display:inline-block!important;
+  color:#71863b!important;
+  transition:transform .2s ease!important;
+}
+.work-grid-real .work-card:hover .work-info h3 a span{transform:translate(3px,-3px)!important}
+.work-grid-real .work-info p{
+  max-width:54ch!important;
+  margin:0!important;
+  color:#53645a!important;
+  font-size:14px!important;
+  line-height:1.75!important;
+}
+.work-grid-real .work-featured{
+  background:#f5f7f1!important;
+  border-color:#d4dfd3!important;
+}
+.work-grid-real .work-featured .work-info{
+  min-height:100%!important;
+  padding:clamp(26px,3.5vw,48px)!important;
+  background:#f5f7f1!important;
+}
+.work-grid-real .work-featured .work-info h3{font-size:clamp(25px,2.8vw,36px)!important}
+.work.work-corporate .portfolio-note{
+  margin-top:30px!important;
+  padding:18px 22px!important;
+  border-left:3px solid #9aac45!important;
+  background:#f2f5ee!important;
+  color:#40534a!important;
+}
+.work-grid-real .project-image-link:focus-visible,
+.work-grid-real .project-title-link:focus-visible{
+  outline:3px solid #8a9d42!important;
+  outline-offset:4px!important;
+}
+@media(max-width:760px){
+  .work-grid-real{gap:18px!important}
+  .work-grid-real .work-info{min-height:0!important;padding:20px!important}
+  .work-grid-real .project-meta{gap:7px!important;margin-bottom:12px!important}
+  .work-grid-real .project-status{margin-left:0!important}
+  .work-grid-real .work-featured .work-info{padding:22px!important}
+  .work-grid-real .project-image-label{right:10px!important;bottom:10px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .work-grid-real .work-card,.work-grid-real .work-info h3 a span{transition:none!important}
+  .work-grid-real .work-card:hover{transform:none!important}
+}
