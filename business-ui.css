@@ -606,3 +606,183 @@ main{min-height:60vh}
     font-size: 12px;
   }
 }
+
+
+/* Final cross-page finish: carry the Gava corporate system through every page */
+.detail-hero,
+.brief-hero,
+.quote-hero,
+.privacy-hero,
+.terms-hero,
+.profile-page {
+  background: linear-gradient(112deg, #102c25 0%, #173c32 100%) !important;
+  border-bottom: 1px solid rgba(255,255,255,.12) !important;
+}
+.detail-hero h1,
+.brief-hero h1,
+.quote-hero h1,
+.privacy-hero h1,
+.terms-hero h1 {
+  color: #ffffff !important;
+}
+.detail-hero h1 span,
+.brief-hero h1 span,
+.quote-hero h1 span,
+.privacy-hero h1 span,
+.terms-hero h1 span {
+  color: #c8d94a !important;
+  -webkit-text-fill-color: #c8d94a !important;
+}
+.detail-hero p,
+.brief-hero p,
+.quote-hero p,
+.privacy-hero p,
+.terms-hero p {
+  color: #e0e9e1 !important;
+}
+.detail-back,
+.brief-back,
+.quote-back {
+  color: #e5f29a !important;
+}
+.detail-panel,
+.profile-card {
+  background: #ffffff !important;
+  color: #1d2d28 !important;
+  border: 1px solid #dfe5de !important;
+  border-radius: 9px !important;
+  box-shadow: 0 10px 30px rgba(25,49,37,.045) !important;
+}
+.detail-panel h2,
+.detail-panel h3,
+.profile-card h1,
+.profile-card h2 {
+  color: #173c32 !important;
+}
+.detail-panel p,
+.profile-card p {
+  color: #5e6c64 !important;
+}
+.detail-panel li,
+.profile-card li {
+  color: #53645a !important;
+}
+.detail-panel li strong {
+  color: #203a2b !important;
+}
+.detail-panel ul,
+.profile-card ul {
+  border-color: #dfe5de !important;
+}
+.detail-panel .mini-label,
+.profile-card .mini-label {
+  color: #65766a !important;
+}
+.detail-panel:target {
+  border-color: #82933a !important;
+  box-shadow: 0 0 0 2px rgba(200,217,74,.28), 0 12px 30px rgba(25,49,37,.06) !important;
+}
+.detail-panel .btn-ghost,
+.profile-card .btn-ghost,
+.brief-actions .btn-ghost,
+.quote-actions .btn-ghost {
+  color: #173c32 !important;
+  border: 1px solid #b9c8bc !important;
+  background: #ffffff !important;
+}
+.privacy-content,
+.terms-content {
+  color: #1d2d28 !important;
+}
+.privacy-content h2,
+.terms-content h2 {
+  color: #173c32 !important;
+}
+.privacy-content p,
+.privacy-content li,
+.terms-content p,
+.terms-content li {
+  color: #53645a !important;
+}
+.privacy-callout,
+.terms-callout {
+  background: #edf1e9 !important;
+  border: 1px solid #dfe5de !important;
+  border-left: 3px solid #c8d94a !important;
+  border-radius: 0 7px 7px 0 !important;
+}
+.privacy-callout p,
+.terms-callout p {
+  color: #40534a !important;
+}
+.privacy-contact a,
+.terms-contact a {
+  color: #173c32 !important;
+}
+.brief-card,
+.quote-card {
+  background: #ffffff !important;
+  border-color: #dfe5de !important;
+}
+.brief-section-title {
+  color: #173c32 !important;
+}
+.brief-intro {
+  color: #5e6c64 !important;
+}
+.brief-progress {
+  color: #66736c !important;
+}
+.brief-progress span:last-child {
+  color: #65772c !important;
+}
+.brief-field label,
+.quote-field label {
+  color: #34483d !important;
+}
+.brief-consent,
+.quote-consent {
+  background: #edf1e9 !important;
+  border-color: #dfe5de !important;
+}
+.brief-consent label,
+.quote-consent label {
+  color: #40534a !important;
+}
+.brief-note,
+.quote-note {
+  color: #5e6c64 !important;
+}
+.brief-service-questions {
+  border-color: #dfe5de !important;
+}
+.brief-field input,
+.brief-field select,
+.brief-field textarea,
+.quote-field input,
+.quote-field select,
+.quote-field textarea {
+  background: #ffffff !important;
+  color: #1d2d28 !important;
+  border-color: #cfd9cf !important;
+}
+.brief-field input::placeholder,
+.brief-field textarea::placeholder,
+.quote-field input::placeholder,
+.quote-field textarea::placeholder {
+  color: #68766d !important;
+  opacity: 1 !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
