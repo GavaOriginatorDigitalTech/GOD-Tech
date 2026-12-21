@@ -1236,3 +1236,53 @@ h1,h2,h3,h4,.brand-name,.nav a,.btn{font-family:var(--display)!important}
   .work-grid-real .project-status{font-size:9px!important}
   .work-grid-real .work-info p{font-size:14px!important}
 }
+
+
+/* Homepage hero finish — bright editorial treatment with the original Gava wallpaper retained. */
+.hero{
+  background-image:linear-gradient(90deg,rgba(247,248,243,.97) 0%,rgba(247,248,243,.91) 48%,rgba(247,248,243,.30) 100%),url("Front%20wallpaper.webp")!important;
+  background-position:center 48%!important;
+  background-size:cover!important;
+}
+.hero h1{color:#173c32!important}
+.hero h1 .gradient-text{
+  color:#526b22!important;
+  background:none!important;
+  -webkit-text-fill-color:#526b22!important;
+}
+.hero .eyebrow{color:#435b3d!important}
+.hero .eyebrow-dot{background:#758a36!important;box-shadow:0 0 0 4px rgba(117,138,54,.16)!important}
+.hero-lead{color:#40534a!important}
+.hero .btn-ghost{
+  color:#173c32!important;
+  border:1px solid #9aaa9b!important;
+  background:rgba(255,255,255,.78)!important;
+}
+.hero .btn-ghost .play-icon{color:#526b22!important}
+.hero-contact-note,
+.hero-contact-note span{color:#40534a!important}
+.hero-contact-note a{color:#173c32!important;text-decoration-color:#758a36!important}
+.hero-contact-note a:hover{color:#526b22!important}
+.hero-note{color:#526158!important}
+.hero-note .note-line{background:#758a36!important}
+.hero-bottomline{color:#526158!important}
+.hero-bottomline b{color:#526b22!important}
+.hero-glow{opacity:.08!important}
+.hero-business-panel{
+  background:rgba(255,255,255,.96)!important;
+  border:1px solid rgba(255,255,255,.9)!important;
+  box-shadow:0 22px 60px rgba(23,60,50,.14)!important;
+}
+.hero-business-panel .panel-kicker{color:#526b22!important}
+.hero-business-panel h2{color:#173c32!important}
+.hero-business-panel li{color:#40534a!important}
+.hero-business-panel .panel-foot{color:#526158!important}
+@media(max-width:700px){
+  .hero{
+    background-image:linear-gradient(180deg,rgba(247,248,243,.95),rgba(247,248,243,.82)),url("Front%20wallpaper.webp")!important;
+    background-position:58% center!important;
+  }
+  .hero h1{color:#173c32!important}
+  .hero-business-panel{background:rgba(255,255,255,.97)!important}
+  .hero-contact-note{color:#40534a!important}
+}
