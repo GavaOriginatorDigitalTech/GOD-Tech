@@ -1185,3 +1185,12 @@ h1,h2,h3,h4,.brand-name,.nav a,.btn{font-family:var(--display)!important}
 @media(min-width:761px) and (max-width:1050px){
   .founder-profile-content{grid-template-columns:minmax(160px,210px) minmax(0,1fr)!important;gap:26px!important}
 }
+
+
+/* Design-system consistency — align service surfaces with the editorial portfolio style */
+#services .service-card{border-radius:4px!important}
+#services .service-icon{border-radius:4px!important}
+#services .service-graphic{border-radius:4px!important}
+#services .service-card .service-price{border-radius:4px!important}
+#services .services-note{border-radius:4px!important}
+#services .services-note a{border-radius:4px!important}
