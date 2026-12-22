@@ -451,3 +451,47 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--lime);outline-offse
     top:.62em;
   }
 }
+
+
+/* Service lists: clearer text, deliberate bullet spacing and readable rhythm */
+.service-details{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:10px;
+  margin:18px 0 22px;
+  padding:0;
+  list-style:none;
+}
+.service-details li{
+  position:relative;
+  margin:0;
+  padding:1px 0 1px 27px;
+  color:#f0f3fa;
+  font-size:13px;
+  font-weight:500;
+  line-height:1.7;
+  letter-spacing:.005em;
+}
+.service-details li::before{
+  content:"";
+  position:absolute;
+  left:2px;
+  top:.62em;
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  background:#a8c8ff;
+  border:1px solid #e1ecff;
+  box-shadow:0 0 0 3px rgba(120,170,255,.18);
+}
+@media(max-width:700px){
+  .service-details{
+    gap:9px;
+    margin:15px 0 19px;
+  }
+  .service-details li{
+    padding-left:25px;
+    font-size:13px;
+    line-height:1.65;
+  }
+}
