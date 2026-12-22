@@ -119,3 +119,40 @@ button,.btn,.nav-cta,.card-link,.approach-link-frame{transition:all .22s ease}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+
+/* Mfanageza portfolio preview: keep the full website screenshot visible on every screen. */
+.work-featured .project-image-frame:has(.mfanageza-project-image){
+  display:grid;
+  place-items:center;
+  min-height:340px;
+  aspect-ratio:16/10!important;
+  padding:clamp(12px,1.8vw,24px);
+  background:#eef1eb!important;
+}
+.work-featured .mfanageza-project-image{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-height:100%;
+  object-fit:contain!important;
+  object-position:center center!important;
+  border-radius:5px;
+  box-shadow:0 8px 24px rgba(16,43,42,.12);
+  transform:none!important;
+}
+.work-featured:hover .mfanageza-project-image{transform:none!important}
+@media(max-width:900px){
+  .work-featured .project-image-frame:has(.mfanageza-project-image){
+    min-height:0;
+    aspect-ratio:16/9!important;
+    padding:12px;
+  }
+}
+@media(max-width:700px){
+  .work-featured .project-image-frame:has(.mfanageza-project-image){
+    aspect-ratio:4/3!important;
+    padding:10px;
+  }
+  .work-featured .mfanageza-project-image{border-radius:4px}
+}
