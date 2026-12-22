@@ -23,18 +23,20 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=20261208-quality-v4">
 <style>
-.profile-page{min-height:72vh;padding:75px 7vw 90px;background:radial-gradient(circle at 85% 10%,#7774ff25,transparent 36%),#0b1120}
-.profile-card{max-width:920px;margin:0 auto;padding:clamp(25px,5vw,52px);background:linear-gradient(145deg,#171f35,#101727);border:1px solid #29334d;border-radius:12px}
-.profile-card .mini-label{color:var(--lime)}
-.profile-card h1{font:600 clamp(34px,5vw,58px)/1.06 var(--display);letter-spacing:-.065em;margin:16px 0}
-.profile-card h1 span{color:var(--lime)}
-.profile-card p{font-size:14px;line-height:1.8;color:#b0bbce;max-width:760px}
-.profile-card h2{font:600 19px var(--display);color:#f2f4fb;margin:30px 0 10px}
-.profile-card ul{list-style:none;padding:18px 0 0;margin:0;border-top:1px solid #303a53;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px}
-.profile-card li{font-size:13px;line-height:1.65;color:#d1d7e4;padding-left:17px;position:relative}
-.profile-card li:before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--lime)}
+.profile-page{min-height:72vh;padding:72px 7vw 88px;background:#f3f6fa}
+.profile-card{max-width:980px;margin:0 auto;padding:clamp(24px,5vw,52px);background:#fff;border:1px solid #dce4ef;border-radius:18px;box-shadow:0 18px 48px rgba(24,48,82,.08)}
+.profile-card .mini-label{color:#315f91;letter-spacing:.12em}
+.profile-card h1{font:500 clamp(32px,4.8vw,54px)/1.1 var(--display);letter-spacing:-.045em;margin:16px 0;color:#142e4d}
+.profile-card h1 span{color:#315f91}
+.profile-card p{font-size:15px;line-height:1.75;color:#425873;max-width:760px}
+.profile-card h2{font:500 20px var(--display);color:#173653;margin:32px 0 14px}
+.profile-card ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.profile-card li{min-width:0;display:grid;grid-template-columns:34px minmax(0,1fr);align-items:start;gap:12px;padding:16px;border:1px solid #e0e7f0;border-radius:12px;background:#f8fafc;color:#29415e;font-size:14px;font-weight:400;line-height:1.55}
+.profile-card li:before{content:counter(profile-item,decimal-leading-zero);counter-increment:profile-item;display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:#e7eff8;color:#285783;font-size:11px;font-weight:500}
+.profile-card ul{counter-reset:profile-item}
+.profile-card li strong{font-weight:400;color:#173653}
 .profile-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
-@media(max-width:700px){.profile-page{padding:42px 16px 60px}.profile-card{padding:24px 20px}.profile-card p{font-size:12px}.profile-card ul{grid-template-columns:1fr}.profile-card li{font-size:12px}}
+@media(max-width:700px){.profile-page{padding:40px 16px 56px}.profile-card{padding:24px 18px}.profile-card p{font-size:14px}.profile-card ul{grid-template-columns:1fr}.profile-card li{font-size:14px}}
 </style>
   <link rel="stylesheet" href="business-ui.css?v=20261221-v4">
 </head>
