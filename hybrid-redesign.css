@@ -208,3 +208,37 @@ button,input,select,textarea{font:inherit}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
+
+/* Restore the six original service illustrations, recoloured to the hybrid palette. */
+.service-graphic{display:grid!important;min-height:132px!important;height:132px!important;background:#eef1e9!important;border:1px solid #e1e6dc!important}
+.web-graphic{background:linear-gradient(135deg,#edf1e8,#d9e5d9)!important}
+.browser-ui{box-shadow:0 14px 28px #102b2a20!important}
+.browser-copy{color:#173c32!important}
+.browser-copy em{color:#a77b38!important}
+.browser-shape{background:linear-gradient(140deg,#173c32,#c09342)!important;box-shadow:inset -12px -8px 0 #102b2a33!important}
+.crm-graphic{background:linear-gradient(135deg,#e3ece5,#f3f0e7)!important}
+.crm-widget{background:#fffdf8!important;color:#173c32!important;box-shadow:0 14px 30px #102b2a20!important}
+.widget-head{color:#7a6a4c!important}
+.widget-row{border-color:#e5e8df!important}
+.widget-row i{background:#e8eee7!important;color:#173c32!important}
+.widget-row b{color:#a77b38!important}
+.auto-graphic{background:linear-gradient(135deg,#f3ede0,#e3ebe3)!important}
+.flow-node{border-color:#b8c4b7!important;background:#fffdf8!important;color:#173c32!important}
+.flow-active{background:#173c32!important;color:#fff!important;border-color:#173c32!important}
+.flow-active span{color:#e2bd7d!important}
+.flow-line{color:#9a7137!important}
+.creative-graphic{background:linear-gradient(135deg,#e9e5d8,#dce8df)!important}
+.creative-poster{background:#102b2a!important;box-shadow:12px 10px 0 #c0934255!important}
+.creative-poster i,.creative-poster b{color:#e2bd7d!important}
+.data-graphic{background:linear-gradient(135deg,#e6ede4,#f2efe5)!important}
+.data-card{background:#173c32!important;box-shadow:0 12px 24px #102b2a2b!important}
+.data-number span{color:#e2bd7d!important}
+.data-chart i{background:#9ab7a4!important}
+.data-chart i:nth-child(3n){background:#c09342!important}
+.personal-graphic{background:linear-gradient(135deg,#e9eee7,#f2eee4)!important}
+.cv-sheet{border-color:#c0934280!important;background:linear-gradient(145deg,#fffdf8,#e8eee6)!important;box-shadow:12px 13px 0 #c0934228,0 18px 38px #102b2a1b!important}
+.cv-avatar{background:#173c32!important}
+.cv-lines i,.cv-lines b{background:#b6c5b8!important}
+.cv-lines b{background:#c09342!important}
+.cv-label{color:#87652f!important}
+@media(max-width:700px){.service-graphic{height:145px!important}}
