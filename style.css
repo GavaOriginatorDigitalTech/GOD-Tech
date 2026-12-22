@@ -413,3 +413,41 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--lime);outline-offse
   .quote-card button,
   .brief-card button{min-height:44px}
 }
+
+
+/* Service-card bullets: stronger contrast, cleaner alignment and consistent spacing */
+.service-details{
+  list-style:none;
+  padding-left:0;
+}
+.service-details li{
+  position:relative;
+  padding-left:21px;
+  color:#d5dbea;
+  font-size:11px;
+  line-height:1.55;
+}
+.service-details li::before{
+  content:"";
+  position:absolute;
+  left:1px;
+  top:.58em;
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:#8eb6ff;
+  border:1px solid #c5dcff;
+  box-shadow:0 0 0 3px rgba(86,145,255,.16),0 0 11px rgba(111,165,255,.65);
+}
+@media(max-width:700px){
+  .service-details li{
+    padding-left:20px;
+    font-size:11px;
+    line-height:1.55;
+  }
+  .service-details li::before{
+    width:7px;
+    height:7px;
+    top:.62em;
+  }
+}
