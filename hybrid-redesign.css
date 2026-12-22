@@ -242,3 +242,25 @@ button,input,select,textarea{font:inherit}
 .cv-lines b{background:#c09342!important}
 .cv-label{color:#87652f!important}
 @media(max-width:700px){.service-graphic{height:145px!important}}
+
+
+/* Hero message: make the gold brand accent clearly visible against the dark image. */
+.hero .eyebrow{
+  color:#f2c66f!important;
+  font-weight:700!important;
+  text-shadow:0 1px 12px rgba(0,0,0,.28)!important;
+}
+.hero .eyebrow-dot{
+  background:#f2c66f!important;
+  box-shadow:0 0 0 4px rgba(242,198,111,.18),0 0 16px rgba(242,198,111,.5)!important;
+}
+.hero .hero-title-motion{
+  color:#fff!important;
+  text-shadow:0 2px 24px rgba(0,0,0,.18)!important;
+}
+.hero .hero-title-motion .gradient-text{
+  color:#f2c66f!important;
+  -webkit-text-fill-color:#f2c66f!important;
+  background:none!important;
+  text-shadow:0 2px 18px rgba(0,0,0,.28)!important;
+}
