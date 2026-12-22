@@ -597,3 +597,28 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--lime);outline-offse
   }
   .service-details li::before{width:8px !important;height:8px !important;min-width:8px !important}
 }
+
+
+/* Clean service cards: remove individual bullet boxes while retaining dark-blue text */
+.service-card{
+  background:#f4f7fc !important;
+  border-color:#d7e0ee !important;
+}
+.service-card h3{color:#102f59 !important}
+.service-card>p{color:#344b68 !important}
+.service-card .service-details li{
+  display:grid !important;
+  grid-template-columns:9px minmax(0,1fr) !important;
+  column-gap:13px !important;
+  padding:0 !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  color:#102f59 !important;
+  box-shadow:none !important;
+}
+.service-card .service-details li::before{
+  background:#1d5fa8 !important;
+  border-color:#164b87 !important;
+  box-shadow:none !important;
+}
