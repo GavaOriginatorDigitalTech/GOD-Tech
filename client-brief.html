@@ -18,7 +18,6 @@
   <meta name="twitter:title" content="Tell Us What You Need — Gava Originator Digital Tech">
   <meta name="twitter:description" content="Tell Gava Originator Digital Tech about your business or project and get clear next steps for your digital needs.">
 <meta name="theme-color" content="#173c32">
-<script src="https://www.google.com/recaptcha/api.js" async defer></script>
 <title>Tell Us What You Need — Gava Originator Digital Tech</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -78,8 +77,6 @@
 <section class="brief-wrap" id="questions">
 <iframe name="gava-salesforce-response" title="Salesforce submission response" hidden></iframe>
 <form id="gava-salesforce-web-to-lead" action="https://webto.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8&amp;orgId=00Dd200000kady2" method="POST" target="gava-salesforce-response" hidden>
-<input type="hidden" name="captcha_settings" value='{"keyname":"Gava_Originator_Digital_Tech","fallback":"true","orgId":"00Dd200000kady2","ts":""}'>
-<input type="hidden" name="g-recaptcha-response" value="">
 <input type="hidden" name="oid" value="00Dd200000kady2">
 <input type="hidden" name="retURL" value="https://gavaoriginatordigitaltech.github.io/GOD-Tech/">
 <input type="hidden" name="first_name">
@@ -179,7 +176,6 @@
 <div class="brief-field"><label for="client-timing">When would you like to start?</label><select id="client-timing" name="timing"><option value="">Choose one</option><option>As soon as possible</option><option>Within the next month</option><option>In 1–3 months</option><option>I'm exploring options</option><option>Flexible</option></select></div>
 <div class="brief-field full"><label for="client-extra">Anything else we should know?</label><textarea id="client-extra" name="extra" placeholder="Share any other useful details. Please do not include passwords, ID numbers, financial details or confidential customer information."></textarea></div>
 </div></div>
-<div class="brief-field full" style="margin:22px 0 8px"><label>Security check *</label><div class="g-recaptcha" data-sitekey="6Ld3S1QuAAAAAAP_hqzIvAQIEtGKeN7L_Fjzfcvw"></div><p class="brief-note">Complete the “I’m not a robot” check before submitting your enquiry.</p></div>
 <div class="brief-consent"><label for="brief-consent"><input id="brief-consent" name="consent" type="checkbox" value="I have read the privacy notice and agree to Gava using my enquiry details to respond" required> I have read the <a href="privacy.html" target="_blank" rel="noopener noreferrer">Privacy Notice</a> and understand that my enquiry details will be sent to Gava and recorded in its Salesforce CRM so my enquiry can be managed and answered. WhatsApp will also open with a copy of my answers; sending that message is optional.</label></div>
 <div class="brief-actions"><button class="btn btn-lime brief-submit" type="submit">Prepare my enquiry <span>↗</span></button><a class="btn btn-ghost" href="services.html">Back to services</a></div>
 <p class="brief-note">When you submit, your enquiry details are sent to Gava's Salesforce CRM for follow-up, and WhatsApp opens with a copy of your answers for you to review and send if you wish. Sending the WhatsApp message is optional; the Salesforce submission is separate. This website does not store your answers. Do not include passwords, identity numbers, financial details or confidential information.</p>
@@ -223,16 +219,6 @@ if(year)year.textContent=new Date().getFullYear();
 form.addEventListener('submit',event=>{
   event.preventDefault();
   if(!form.reportValidity())return;
-  if(typeof grecaptcha==='undefined'){
-    alert('The security check could not load. Please refresh the page and try again.');
-    return;
-  }
-  const captchaResponse=grecaptcha.getResponse();
-  if(!captchaResponse){
-    alert('Please complete the “I’m not a robot” security check before submitting.');
-    return;
-  }
-
   const data=new FormData(form);
   const serviceNames={
     web:'Web & Applications',crm:'CRM Systems',automation:'Automation',
@@ -274,19 +260,6 @@ form.addEventListener('submit',event=>{
   setValue('00Nd200002DGkJJ',requirements);
   setValue('00Nd200002DGVyc',serviceNames[data.get('service')]||'Other');
   setValue('00Nd200002DGjqH','');
-  setValue('g-recaptcha-response',captchaResponse);
-  const captchaSettingsField=salesforceForm.elements.namedItem('captcha_settings');
-  if(captchaSettingsField){
-    try{
-      const captchaSettings=JSON.parse(captchaSettingsField.value);
-      captchaSettings.ts=String(Date.now());
-      captchaSettingsField.value=JSON.stringify(captchaSettings);
-    }catch(error){
-      alert('The security configuration is invalid. Please contact Gava before submitting.');
-      return;
-    }
-  }
-
   // Post directly to Salesforce in a hidden iframe; no Salesforce credentials are exposed.
   salesforceForm.submit();
 
