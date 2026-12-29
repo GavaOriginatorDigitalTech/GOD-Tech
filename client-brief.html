@@ -75,6 +75,21 @@
 <main>
 <section class="brief-hero"><div class="eyebrow"><span class="eyebrow-dot"></span> CLIENT DISCOVERY</div><h1>Let's understand<br><span>what you need.</span></h1><p>Answer a few simple questions about the challenge you are facing. Your answers will help us understand your situation and recommend a practical next step. You do not need to know the technical terms.</p></section>
 <section class="brief-wrap" id="questions">
+<iframe name="gava-salesforce-response" title="Salesforce submission response" hidden></iframe>
+<form id="gava-salesforce-web-to-lead" action="https://webto.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8&amp;orgId=00Dd200000kady2" method="POST" target="gava-salesforce-response" hidden>
+<input type="hidden" name="oid" value="00Dd200000kady2">
+<input type="hidden" name="retURL" value="https://gavaoriginatordigitaltech.github.io/GOD-Tech/">
+<input type="hidden" name="first_name">
+<input type="hidden" name="last_name">
+<input type="hidden" name="company">
+<input type="hidden" name="email">
+<input type="hidden" name="phone">
+<input type="hidden" name="lead_source">
+<input type="hidden" name="00Nd200002DGl8v" value="">
+<input type="hidden" name="00Nd200002DGkJJ">
+<input type="hidden" name="00Nd200002DGjqH">
+<input type="hidden" name="00Nd200002DGVyc">
+</form>
 <form class="brief-card" id="client-brief-form">
 <div class="brief-progress"><span>GAVA / PROJECT DISCOVERY</span><span>ABOUT 3–5 MINUTES</span></div>
 <h2 class="brief-section-title">First, tell us about you.</h2>
@@ -163,7 +178,7 @@
 </div></div>
 <div class="brief-consent"><label for="brief-consent"><input id="brief-consent" name="consent" type="checkbox" value="I have read the privacy notice and agree to Gava using my enquiry details to respond" required> I have read the <a href="privacy.html" target="_blank" rel="noopener noreferrer">Privacy Notice</a> and understand that, when the Salesforce connection is active, the details I submit will be sent to Gava and recorded in its Salesforce CRM so my enquiry can be managed and answered.</label></div>
 <div class="brief-actions"><button class="btn btn-lime brief-submit" type="submit">Prepare my enquiry <span>↗</span></button><a class="btn btn-ghost" href="services.html">Back to services</a></div>
-<p class="brief-note">WhatsApp will open a chat with Gava containing your answers. Review the message before sending. Your details are only shared with Gava if you press Send in WhatsApp. This website does not store your answers. Do not include passwords, identity numbers, financial details or confidential information.</p>
+<p class="brief-note">When you submit, your enquiry details are sent to Gava's Salesforce CRM for follow-up, and WhatsApp opens with a copy of your answers for you to review and send if you wish. Sending the WhatsApp message is optional; the Salesforce submission is separate. This website does not store your answers. Do not include passwords, identity numbers, financial details or confidential information.</p>
 </form>
 <a class="brief-back" href="services.html">← BACK TO SERVICE GUIDE</a>
 </section>
@@ -204,26 +219,66 @@ if(year)year.textContent=new Date().getFullYear();
 form.addEventListener('submit',event=>{
   event.preventDefault();
   if(!form.reportValidity())return;
+
   const data=new FormData(form);
   const serviceNames={
-    web:'01 / Web & Applications',crm:'02 / CRM Systems',automation:'03 / Automation',
-    creative:'04 / Creative & Branding',data:'05 / Data & Reporting',
-    personal:'06 / Personal Digital Profiles',unsure:'Help me choose the right service'
+    web:'Web & Applications',crm:'CRM Systems',automation:'Automation',
+    creative:'Creative & Branding',data:'Data & Reporting',
+    personal:'Personal Digital Profiles',unsure:'Other'
   };
-  const lines=[
+  const fullName=String(data.get('name')||'').trim().replace(/\\s+/g,' ');
+  const nameParts=fullName.split(' ');
+  const firstName=nameParts.length>1?nameParts.shift():'';
+  const lastName=nameParts.join(' ')||fullName;
+  const business=String(data.get('business')||'').trim()||'Individual';
+
+  const requirementLines=[
+    'Service: '+(serviceNames[data.get('service')]||'Other'),
+    'Role: '+(data.get('role')||'Not provided')
+  ];
+  for(const [key,value] of data.entries()){
+    if(value && !['name','business','contact','role','service','consent','budget'].includes(key)){
+      const label=key.replace(/_/g,' ').replace(/\\b\\w/g,letter=>letter.toUpperCase());
+      requirementLines.push(label+': '+String(value).trim());
+    }
+  }
+  if(data.get('budget'))requirementLines.push('Estimated budget range: '+data.get('budget'));
+  const requirements=requirementLines.join('\\n').slice(0,32000);
+
+  const contact=String(data.get('contact')||'').trim();
+  const isEmail=/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(contact);
+  const salesforceForm=document.getElementById('gava-salesforce-web-to-lead');
+  const setValue=(name,value)=>{
+    const field=salesforceForm.elements.namedItem(name);
+    if(field)field.value=value||'';
+  };
+  setValue('first_name',firstName);
+  setValue('last_name',lastName);
+  setValue('company',business);
+  setValue('email',isEmail?contact:'');
+  setValue('phone',isEmail?'':contact);
+  setValue('lead_source','Web');
+  setValue('00Nd200002DGkJJ',requirements);
+  setValue('00Nd200002DGVyc',serviceNames[data.get('service')]||'Other');
+  setValue('00Nd200002DGjqH','');
+
+  // Post directly to Salesforce in a hidden iframe; no Salesforce credentials are exposed.
+  salesforceForm.submit();
+
+  const whatsappLines=[
     'Hello Gava Originator Digital Tech. I would like to discuss a project.',
     '',
-    'Service: '+(serviceNames[data.get('service')]||data.get('service')),
+    'Service: '+(serviceNames[data.get('service')]||'Help me choose the right service'),
     ''
   ];
   for(const [key,value] of data.entries()){
     if(value && key!=='service' && key!=='consent'){
-      const label=key.replace(/_/g,' ').replace(/\b\w/g,letter=>letter.toUpperCase());
-      lines.push(label+': '+value);
+      const label=key.replace(/_/g,' ').replace(/\\b\\w/g,letter=>letter.toUpperCase());
+      whatsappLines.push(label+': '+value);
     }
   }
-  lines.push('','Please let me know the next steps. Thank you.');
-  const url='https://wa.me/27706797350?text='+encodeURIComponent(lines.join('\n'));
+  whatsappLines.push('','Please let me know the next steps. Thank you.');
+  const url='https://wa.me/27706797350?text='+encodeURIComponent(whatsappLines.join('\\n'));
   const whatsappWindow=window.open(url,'_blank');
   if(whatsappWindow){whatsappWindow.opener=null;}else{window.location.assign(url);}
 });
